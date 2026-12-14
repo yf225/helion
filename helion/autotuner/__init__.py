@@ -52,6 +52,7 @@ from .random_search import RandomSearch as RandomSearch
 from .remote_cache import RemoteAutotuneCache as RemoteAutotuneCache
 from .remote_cache import RemoteCacheBackend as RemoteCacheBackend
 from .remote_cache import StrictRemoteAutotuneCache as StrictRemoteAutotuneCache
+from .family_search import FamilyTreeSearch
 from .surrogate_pattern_search import LFBOPatternSearch
 from .surrogate_pattern_search import LFBOTreeSearch
 
@@ -60,6 +61,7 @@ if TYPE_CHECKING:
 
 search_algorithms: dict[str, type[BaseSearch]] = {
     "DESurrogateHybrid": DESurrogateHybrid,
+    "FamilyTreeSearch": FamilyTreeSearch,
     "LFBOPatternSearch": LFBOPatternSearch,
     "LFBOTreeSearch": LFBOTreeSearch,
     "LLMGuidedSearch": LLMGuidedSearch,

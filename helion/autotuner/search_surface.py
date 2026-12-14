@@ -74,6 +74,12 @@ class BackendSearchSurface:
     # Scalar compiler and schedule choices worth crossing with discovered layouts
     # before full-effort final selection. Empty for backends without this phase.
     compiler_refinement_keys: tuple[str, ...] = ()
+    # The config keys whose combination of values is a structural family, and
+    # groups of config keys that act together (each crossed as a whole on the
+    # best families): read by ``FamilyTreeSearch`` (family_search.py). Empty
+    # for a surface without families.
+    structural_keys: tuple[str, ...] = ()
+    joint_refinement_groups: tuple[tuple[str, ...], ...] = ()
 
     def supports_key(self, key: str) -> bool:
         """Whether this surface accepts a backend-specific config key."""
